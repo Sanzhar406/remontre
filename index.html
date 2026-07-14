@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+    <title>Ремонт компьютеров - PC MASTER</title>
+    <style>
+        /* Базовые сбросы */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        
+        body { 
+            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #0f172a 50%, #020617 100%);
+            color: #f1f5f9; 
+            padding: 0 20px; 
+            min-height: 100vh;
+        }
+        a { text-decoration: none; }
+        
+        .container { max-width: 960px; margin: 0 auto; padding: 20px 0; }
+        
+        /* Шапка */
+        header { 
+            background: rgba(15, 23, 42, 0.7); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+            position: sticky; 
+            top: 0; 
+            z-index: 50; 
+            margin: 0 -20px;
+            padding: 0 20px;
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { 
+            font-size: 22px; 
+            font-weight: 900; 
+            background: linear-gradient(45deg, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.05em; 
+        }
+        .phone { 
+            font-weight: 700; 
+            color: #38bdf8; 
+            font-size: 15px; 
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+            transition: color 0.2s;
+        }
+        .phone:hover { color: #818cf8; }
+        .sub-header { text-align: center; font-size: 12px; color: #94a3b8; margin-top: -5px; padding-bottom: 15px; }
+        
+        /* Главный экран */
+        .hero { 
+            background: rgba(30, 41, 59, 0.4); 
+            padding: 80px 20px; 
+            text-align: center; 
+            border-radius: 24px; 
+            margin: 40px auto; 
+            max-width: 960px; 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        h1 { font-size: 42px; font-weight: 900; line-height: 1.2; margin-bottom: 20px; color: #fff; }
+        .highlight { background: linear-gradient(90deg, #22d3ee, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 18px; color: #cbd5e1; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+        
+        /* Разделы */
+        section { padding: 60px 0; }
+        .section-title { font-size: 28px; font-weight: 900; text-align: center; color: #fff; margin-bottom: 40px; }
+        
+        /* Преимущества */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-card { 
+            background: rgba(30, 41, 59, 0.3); 
+            padding: 30px; 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: rgba(99, 102, 241, 0.4); }
+        .feature-icon { font-size: 32px; margin-bottom: 15px; }
+        h3 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        .feature-card p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
+        
+        /* Прайс-лист */
+        .prices { max-width: 700px; margin: 0 auto; }
+        .price-list { 
+            background: rgba(30, 41, 59, 0.3); 
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            overflow: hidden; 
+        }
+        .price-item { display: flex; justify-content: space-between; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .price-item span { font-size: 15px; color: #cbd5e1; }
+        .price-item .price { font-weight: 800; color: #22d3ee; }
+        
+        /* Схема работы */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .step-card { background: rgba(30, 41, 59, 0.2); padding: 25px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.03); position: relative; }
+        .step-num { position: absolute; top: 15px; right: 20px; font-size: 36px; font-weight: 900; color: rgba(34, 211, 238, 0.1); }
+        .step-card h5 { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        .step-card p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+
+        /* Блок FAQ */
+        .faq-container { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+        details { background: rgba(30, 41, 59, 0.3); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 15px 20px; cursor: pointer; transition: background 0.3s; }
+        details[open] { background: rgba(30, 41, 59, 0.5); border-color: rgba(99, 102, 241, 0.3); }
+        summary { font-weight: 700; color: #fff; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::after { content: "＋"; color: #22d3ee; font-weight: bold; }
+        details[open] summary::after { content: "✕"; color: #818cf8; }
+        details p { font-size: 14px; color: #94a3b8; line-height: 1.6; margin-top: 12px; }
+
+        /* Отзывы */
+        .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .review-card { background: rgba(30, 41, 59, 0.25); border: 1px solid rgba(255, 255, 255, 0.03); padding: 25px; border-radius: 20px; }
+        .review-author { font-weight: 800; color: #fff; font-size: 15px; margin-bottom: 5px; }
+        .review-meta { font-size: 12px; color: #22d3ee; margin-bottom: 15px; }
+        .review-text { font-size: 13px; color: #cbd5e1; line-height: 1.6; font-style: italic; }
+
+        /* Форма */
+        .form-section { max-width: 480px; margin: 0 auto; }
+        .form-card { 
+            background: rgba(15, 23, 42, 0.6); 
+            padding: 40px; 
+            border-radius: 24px; 
+            border: 1px solid rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+        }
+        h4 { font-size: 22px; font-weight: 900; text-align: center; color: #fff; margin-bottom: 10px; }
+        .form-sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 30px; }
+        
+        .form-input { 
+            width: 100%; padding: 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.1); 
+            background: rgba(15, 23, 42, 0.8); margin-bottom: 15px; font-size: 15px; color: #fff; transition: all 0.3s;
+        }
+        .form-input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 15px rgba(99, 102, 241, 0.3); }
+        .form-input::placeholder { color: #475569; }
+        
+        .form-button { 
+            width: 100%; background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #8b5cf6 100%); 
+            color: #fff; font-weight: 800; padding: 16px; border: none; border-radius: 14px; font-size: 15px; 
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 25px; 
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+        .form-button:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(59, 130, 246, 0.6); }
+
+        .messenger-title { text-align: center; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 15px; position: relative; }
+        .messenger-title::before, .messenger-title::after { content: ""; position: absolute; top: 50%; width: 18%; height: 1px; background-color: rgba(255,255,255,0.05); }
+        .messenger-title::before { left: 0; }
+        .messenger-title::after { right: 0; }
+
+        .messengers-grid { display: flex; flex-direction: column; gap: 12px; }
+        .btn-msg { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 700; color: #fff; transition: transform 0.2s; }
+        .btn-msg:hover { transform: translateY(-2px); }
+        
+        .tg-btn { background: linear-gradient(135deg, #37aee2 0%, #1e96c8 100%); }
+        .wa-btn { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); }
+        .vk-btn { background: linear-gradient(135deg, #0077FF 0%, #0055D0 100%); }
+
+        /* Подвал */
+        footer { background: rgba(15,23,42,0.9); border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 20px; text-align: center; font-size: 13px; color: #64748b; margin: 60px -20px 0; }
+        footer p { margin-bottom: 10px; }
+        footer a { color: #22d3ee; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Навигация -->
+    <header>
+        <div class="container header-content">
+            <span class="logo">🔥 PC_MASTER</span>
+            <a href="tel:+79137745239" class="phone">+7 (913) 774-52-39</a>
+        </div>
+        <div class="container sub-header">Быстрый выезд • Работаем по всему городу</div>
+    </header>
+
+    <!-- 2. Главный экран -->
+    <section class="container hero">
+        <h1>Честный ремонт ПК<br>и ноутбуков <span class="highlight">на дому</span></h1>
+        <p>Никаких выдуманных поломок и накруток. Бесплатный выезд мастера за 40 минут. Цену ремонта называем до начала работы.</p>
+    </section>
+
+    <!-- 3. Преимущества -->
+    <section class="container">
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Срочный выезд</h3>
+                <p>Мастер бесплатно приедет к вам домой или в офис в течение 40-50 минут.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Гарантия до 1 года</h3>
+                <p>На все выполненные работы и установленные запчасти выдаем официальный чек.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💵</div>
+                <h3>Фиксированный прайс</h3>
+                <p>Цена согласуется до начала ремонта и не меняется в процессе.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Прайс-лист (ДОБАВИЛИ АПГРЕЙД) -->
+    <section class="container prices">
+        <h2 class="section-title">Цены на популярные услуги</h2>
+        <div class="price-list">
+            <div class="price-item">
+                <span>Выезд мастера и диагностика</span>
+                <span class="price">500 руб.</span>
+            </div>
+            <div class="price-item">
+                <span>Чистка от пыли + замена термопасты</span>
+                <span class="price"> 800 руб.</span>
+            </div>
+            <div class="price-item">
+                <span>Установка / Настройка Windows (10/11)</span>
+                <span class="price">1000 руб.</span>
+            </div>
+            <div class="price-item">
+                <span>Мощный апгрейд и ускорение (установка SSD, ОЗУ)</span>
+                <span class="price"> 1000 руб.</span>
+            </div>
+            <div class="price-item">
+                <span>Подключение и настройка принтеров / МФУ</span>
+                <span class="price"> 800 руб.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Схема работы -->
+    <section class="container">
+        <h2 class="section-title">Как мы работаем</h2>
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h5>Заявка</h5>
+                <p>Оставляете заявку на сайте или звоните нам напрямую.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h5>Выезд и осмотр</h5>
+                <p>Мастер приезжает со всем софтом и инструментами в течение 40 минут.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h5>Согласование</h5>
+                <p>Проводим диагностику, находим поломку и сразу называем честную стоимость.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <h5>Ремонт и чек</h5>
+                <p>Чиним устройство на ваших глазах, тестируем и выписываем гарантийный талон.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FAQ (Вопросы и ответы) -->
+    <section class="container">
+        <h2 class="section-title">Часто задаваемые вопросы</h2>
+        <div class="faq-container">
+            <details>
+                <summary>Сколько действительно стоит диагностика?</summary>
+                <p>Диагностика абсолютно бесплатна при условии выполнения ремонта у нас. Если после проведения диагностики вы решите отказаться от ремонта, оплачивается фиксированная стоимость выявления причин неисправности в размере 300 рублей.</p>
+            </details>
+            <details>
+                <summary>Вы забираете компьютер в сервисный центр?</summary>
+                <p>В 90% случаев ремонт происходит прямо у вас на дому: от переустановки Windows до замены деталей. В сервисный центр устройство забирается только при критических поломках материнской платы, требующих пайки на специальном оборудовании.</p>
+            </details>
+            <details>
+                <summary>Какие запчасти вы используете при ремонте?</summary>
+                <p>Мы используем только оригинальные запчасти или качественные проверенные аналоги от надежных дистрибьюторов. Все комплектующие проходят предварительное тестирование перед установкой.</p>
+            </details>
+        </div>
+    </section>
+
+
+
+   <!-- 8. Кнопки связи (Мессенджеры) -->
+    <section class="container form-section">
+        <div class="form-card">
+            <h4>Нужна помощь мастера?</h4>
+            <p class="form-sub" style="margin-bottom: 25px;">Напишите мне в удобный мессенджер — отвечу за 5 минут, сориентирую по цене и времени выезда!</p>
+            
+            <div class="messengers-grid">
+                <!-- Замени "твой_ник" на свой ник Telegram (без собаки @) -->
+                <a href="https://t.me/SAN_2888" target="_blank" class="btn-msg tg-btn" style="padding: 16px; font-size: 15px;">
+                    ✈️ Написать в Telegram
+                </a>
+                <!-- Замени "79999999999" на свой номер для WhatsApp (без + и пробелов) -->
+                <a href="https://wa.me/79137745239" target="_blank" class="btn-msg wa-btn" style="padding: 16px; font-size: 15px;">
+                    💬 Написать в WhatsApp
+                </a>
+                <!-- Замени "твой_id" на свою страницу ВК -->
+                <a href="https://vk.com/id613613523" target="_blank" class="btn-msg vk-btn" style="padding: 16px; font-size: 15px;">
+                    📱 Написать во ВКонтакте
+                </a>
+            </div>
+        </div>
+    </section>
